@@ -9,7 +9,7 @@ def keyword_search(query, documents, k=3):
     for keyword in keywords:
         for document in scored_documents:
             if keyword in document["text"].lower():
-                document["score"] += 1
+                document["score"] += document["text"].lower().count(keyword)
 
     sorted_docs = sorted(scored_documents, key=lambda d: d["score"], reverse=True)
 
