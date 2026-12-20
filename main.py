@@ -1,5 +1,14 @@
+from loader import load_documents
+from retrieval import keyword_search
+
+
 def main():
-    print("Hello from week5-course-assistant!")
+    documents = load_documents("data/week5")
+
+    results = keyword_search("chunk size", documents)
+
+    for result in results:
+        print(result["source"], result["score"])
 
 
 if __name__ == "__main__":
