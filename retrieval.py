@@ -1,16 +1,16 @@
 def keyword_search(query, documents, k=3):
-    keywords = query.split()
-    if len(keywords) > 3:
-        keywords = keywords[:3]
+    keywords = query.lower().split()
+    scored_documents = []
 
     for document in documents:
-        document["score"] = 0
+        result = {**document, "score": 0}
+        scored_documents.append(result)
 
     for keyword in keywords:
-        for document in documents:
-            if keyword in document["text"]:
+        for document in scored_documents:
+            if keyword in document["text"].lower():
                 document["score"] += 1
 
-    sorted_docs = sorted(documents, key=lambda d: d["score"], reverse=True)
+    sorted_docs = sorted(scored_documents, key=lambda d: d["score"], reverse=True)
 
-    return sorted_docs
+    return sorted_docs[:k]
