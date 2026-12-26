@@ -17,3 +17,4 @@ data/
 
 # Local vector database
 vector_db/
+test.py
